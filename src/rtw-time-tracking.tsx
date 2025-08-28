@@ -150,6 +150,33 @@ export default function Command() {
             </ActionPanel>
           }
         />
+         <List.Item
+          title="Start New Task"
+          icon={Icon.Plus}
+          actions={
+            <ActionPanel>
+              <Action.Push
+                title="Start New Task"
+                target={
+                  <Form
+                    actions={
+                      <ActionPanel>
+                        <Action.SubmitForm
+                          title="Start Task"
+                          onSubmit={(values) => {
+                            handleStartTask(values.taskTitle);
+                          }}
+                        />
+                      </ActionPanel>
+                    }
+                  >
+                    <Form.TextField id="taskTitle" title="Task Title" placeholder="Enter task name" />
+                  </Form>
+                }
+              />
+            </ActionPanel>
+          }
+        />
     </List>
   );
 }
